@@ -1,0 +1,171 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.4
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.4.4     ✔ tibble    3.2.1
+✔ lubridate 1.9.3     ✔ tidyr     1.3.0
+✔ purrr     1.0.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+✖ dplyr::select() masks MR.CUE::select()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: ‘gridExtra’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+
+Attaching package: ‘mvtnorm’
+
+The following object is masked from ‘package:MRMix’:
+
+    standardize
+
+This is cmdstanr version 0.9.0
+- CmdStanR documentation and vignettes: mc-stan.org/cmdstanr
+- CmdStan path: /home/yww/.cmdstan/cmdstan-2.37.0
+- CmdStan version: 2.37.0
+This is posterior version 1.6.1
+
+Attaching package: ‘posterior’
+
+The following objects are masked from ‘package:stats’:
+
+    mad, sd, var
+
+The following objects are masked from ‘package:base’:
+
+    %in%, match
+
+This is bayesplot version 1.14.0
+- Online documentation and vignettes at mc-stan.org/bayesplot
+- bayesplot theme set to bayesplot::theme_default()
+   * Does _not_ affect other ggplot2 plots
+   * See ?bayesplot_theme_set for details on theme setting
+
+Attaching package: ‘bayesplot’
+
+The following object is masked from ‘package:posterior’:
+
+    rhat
+
+This is loo version 2.8.0
+- Online documentation and vignettes at mc-stan.org/loo
+- As of v2.0.0 loo defaults to 1 core but we recommend using as many as possible. Use the 'cores' argument or set options(mc.cores = NUM_CORES) for an entire session. 
+
+Attaching package: ‘MASS’
+
+The following object is masked from ‘package:patchwork’:
+
+    area
+
+The following object is masked from ‘package:dplyr’:
+
+    select
+
+The following object is masked from ‘package:MR.CUE’:
+
+    select
+
+
+Attaching package: ‘matrixStats’
+
+The following object is masked from ‘package:dplyr’:
+
+    count
+
+Package 'mclust' version 6.1.1
+Type 'citation("mclust")' for citing this R package in publications.
+
+Attaching package: ‘mclust’
+
+The following object is masked from ‘package:mvtnorm’:
+
+    dmvnorm
+
+The following object is masked from ‘package:purrr’:
+
+    map
+
+
+>>> MR Model Comparison Code (cmdstanr) Loaded Successfully
+>>> First compile models: compiled_models <- compile_stan_models()
+>>> Then run: results <- run_mr_model_comparison(..., compiled_models = compiled_models)
+
+Warning message:
+package ‘mclust’ was built under R version 4.3.3 
+
+================================================================================
+                场景专属可视化函数使用说明（修正版）
+================================================================================
+
+修正内容：
+1. ✅ 添加了 create_facet_label() 辅助函数，自动检测变化的参数
+2. ✅ 所有绘图函数适配动态参数（不再假设固定的参数组合）
+3. ✅ 添加了 diagnose_scenario_data() 诊断函数
+4. ✅ 添加了 test_plot_generation() 测试函数
+5. ✅ 改进了错误处理和日志输出
+
+使用方法：
+
+## 1. 在主脚本中调用
+在 run_complete_simulation_study() 末尾：
+
+generate_scenario_plots(
+  results_df = combined_results,
+  metrics_df = combined_metrics,
+  selection_df = combined_selections,
+  output_dir = output_dir
+)
+
+## 2. 诊断数据结构（如果绘图出错）
+diagnose_scenario_data(
+  results_df = combined_results,
+  metrics_df = combined_metrics,
+  scenario_name = "Baseline"
+)
+
+## 3. 测试所有绘图功能
+test_plot_generation(
+  results_df = combined_results,
+  metrics_df = combined_metrics,
+  selection_df = combined_selections
+)
+
+## 4. 单独生成某个场景的图
+p <- plot_baseline_scenario(combined_results, combined_metrics)
+print(p)
+ggsave("baseline_test.png", p, width = 16, height = 12, dpi = 300)
+
+输出文件：
+  • baseline_comprehensive.png
+  • chp_bias_comprehensive.png
+  • valid_iv_proportion_comprehensive.png
+  • snp_number_comprehensive.png
+  • sample_overlap_comprehensive.png
+  • extreme_pleiotropy_comprehensive.png
+  • chp_proportion_comprehensive.png
+
+关键改进：
+- 自动适配不同参数组合（不再硬编码facet变量）
+- 更好的错误处理和诊断信息
+- 支持测试和调试
+- 与修正后的主脚本完全兼容
+
+================================================================================
+
+===== Compiling Stan Models =====
+Compiling 3-component model...
+Compiling 4-component model...
+Compilation complete!
+Defining simulation scenarios...
+Total scenarios to run: 6
+
+=== Running scenario: chp_bias ===
+Number of rows (param combos × reps): 1200
+场景总行数: 1200
+参数组合数: 12, 每组重复次数: 100
+Running 1200 simulations on 50 cores...
+实际创建的集群worker数量: 50
